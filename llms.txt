@@ -1,0 +1,21 @@
+# Context Budget Packer
+
+> Select whole ranked retrieval chunks for a fixed token budget, reserving space for prompts and output while enforcing a per-source token cap.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Context limit, reserved prompt/output tokens, per-source cap and chunk inventory with unique IDs, source labels, measured token counts and integer relevance scores.
+- Output: Selected chunk IDs in deterministic relevance order, excluded chunks with reasons, reserved tokens, used tokens and remaining capacity.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Greedy priority packing, not an optimal knapsack solver or tokenizer. Token counts must be supplied by the correct model tokenizer; metadata, framing and other overhead must be included by caller. Does not read or transmit chunk text, or call a model.

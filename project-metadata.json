@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "context-budget-packer",
+  "title": "Context Budget Packer",
+  "summary": "Select whole ranked retrieval chunks for a fixed token budget, reserving space for prompts and output while enforcing a per-source token cap.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py input.json",
+    "inputs": "Context limit, reserved prompt/output tokens, per-source cap and chunk inventory with unique IDs, source labels, measured token counts and integer relevance scores.",
+    "outputs": "Selected chunk IDs in deterministic relevance order, excluded chunks with reasons, reserved tokens, used tokens and remaining capacity.",
+    "documentation": "README.md",
+    "limitations": "Greedy priority packing, not an optimal knapsack solver or tokenizer. Token counts must be supplied by the correct model tokenizer; metadata, framing and other overhead must be included by caller. Does not read or transmit chunk text, or call a model."
+  },
+  "source_files": [
+    "tool.py"
+  ],
+  "test_files": [
+    "test_tool.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "llm",
+    "rag",
+    "context-window",
+    "token-budget",
+    "ai-inference",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source",
+    "offline-tools"
+  ],
+  "hashtags": [
+    "#Llm",
+    "#Rag",
+    "#ContextWindow",
+    "#TokenBudget",
+    "#AiInference",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource",
+    "#OfflineTools"
+  ],
+  "discovery_text": "Select whole ranked retrieval chunks for a fixed token budget, reserving space for prompts and output while enforcing a per-source token cap. Inputs: Context limit, reserved prompt/output tokens, per-source cap and chunk inventory with unique IDs, source labels, measured token counts and integer relevance scores. Outputs: Selected chunk IDs in deterministic relevance order, excluded chunks with reasons, reserved tokens, used tokens and remaining capacity. Limits: Greedy priority packing, not an optimal knapsack solver or tokenizer. Token counts must be supplied by the correct model tokenizer; metadata, framing and other overhead must be included by caller. Does not read or transmit chunk text, or call a model.",
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not an execution authorization or standardized tool schema"
+}
